@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import Image from "next/image";
 
+import HeroIdCard from "@/components/home/hero-id-card";
 import Navbar from "@/components/home/navbar";
 import PortraitCard from "@/components/home/portrait-card";
 import DotPattern from "@/components/ui/dot-pattern-1";
@@ -65,7 +66,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative px-4 pb-12 pt-4 md:px-8 lg:py-10">
+          <div className="relative px-4 pb-12 pt-4 md:px-8 lg:min-h-160 lg:self-stretch lg:py-10">
             <div aria-hidden className="absolute -inset-8">
               <div className="absolute inset-0 opacity-45 blur-2xl bg-[radial-gradient(60%_60%_at_58%_45%,var(--primary)_0%,transparent_70%)]" />
               <DotPattern
@@ -76,7 +77,22 @@ export function Hero() {
               />
             </div>
 
-            <PortraitCard className="relative z-10 mx-auto w-full max-w-md lg:mr-0 lg:max-w-lg" />
+            <PortraitCard className="relative z-10 mx-auto w-full max-w-md lg:hidden" />
+
+            {/*
+             * lg+: the portrait hangs as a draggable 3D lanyard badge. The canvas reaches up
+             * behind the navbar (-top-22 = its md height) so the cord drops in from the
+             * panel's top edge; the header's z-50 keeps the nav links above it. It is twice
+             * the column's width (extending left) so a dragged card isn't clipped, with the
+             * rope hung at 3/4 across — the centre of this column.
+             */}
+            <HeroIdCard
+              frontImage="/assets/images/emon-portrait.webp"
+              anchorXRatio={0.75}
+              pxPerWorldUnit={110}
+              anchorTopPx={-80}
+              className="absolute -top-22 bottom-0 right-0 z-10 w-[200%]"
+            />
           </div>
         </div>
       </div>
